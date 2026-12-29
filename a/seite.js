@@ -36,7 +36,7 @@ function szene(){
  const tisch=$('.tisch',abend),bu=$('.buehne',abend),b=bu.getBoundingClientRect(),t=tisch.getBoundingClientRect();
  /* Lichtkegel zieht sich auf dem Teller zusammen (im Foto 750x710 etwa bei 370/520) */
  const kx=t.left-b.left+t.width*.49,ky=t.top-b.top+t.height*.73,eng=abb(p,.02,.42),rad=(1-eng)**1.4*105+4;
- const nacht=abb(p,0,.36);bu.style.backgroundColor=`color-mix(in srgb,#150c0a ${nacht*100}%,#3b3f1d)`;
+ const nacht=abb(p,0,.36);bu.style.backgroundColor=`color-mix(in srgb,#1a110e ${nacht*100}%,#614c45)`;
  tisch.firstElementChild.style.transform=`translateY(${(1-vor)*14}%)`;
  tisch.style.webkitMaskComposite='source-in';tisch.style.maskComposite='intersect';tisch.style.webkitMaskImage=tisch.style.maskImage=`linear-gradient(90deg,transparent,#000 ${innerWidth>899?18:0}%,#000 ${innerWidth>899?82:100}%,transparent),linear-gradient(transparent,#000 ${28*(1-eng)}%),radial-gradient(ellipse ${rad}% ${rad*.86}% at 49% 73%,#000 ${35+20*(1-eng)}%,transparent)`;
  const weg=abb(p,.36,.6),an=$('.an',abend),q=an.getBoundingClientRect(),f=q.width/1280;
