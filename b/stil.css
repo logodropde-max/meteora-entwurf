@@ -1,6 +1,6 @@
 /* Entwurf B, Am Familientisch. Farben der bisherigen Website: Weiss, Rot, Braun, Gold, Grau, Schwarz. Leinen und Holz: Poly Haven (CC0). Tuch, Laeufer, Tuchzug und Gegenstaende selbst in Blender gerendert. Schrift: Alegreya (OFL). */
-@font-face{font-family:Alegreya;src:url(schrift/alegreya.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Alegreya;src:url(schrift/alegreya-kursiv.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Alegreya;src:url(schrift/alegreya.woff2?v=acf4beaf) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(schrift/alegreya-kursiv.woff2?v=d75e545f) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 :root{--leinen:#fff;--tinte:#231916;--braun:#614c45;--titel:var(--braun);--leise:#545454;--rot:#b50505;--gold:#c8a64b;--rottuch:#ab0507;--feld:#8f7d76;--karton:#fff;--holz:#2c1914;--creme:#f8f4f2;
 --auf:cubic-bezier(.2,.72,.22,1);--rand:clamp(20px,4.5vw,72px)}
 *{box-sizing:border-box;margin:0}
@@ -191,8 +191,7 @@ body:has(.hand[open]) .griff{display:none}
 .haufen{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,46px) clamp(14px,2.6vw,40px);align-items:center;justify-content:center}.haufen .abzug{flex:calc(var(--g)*var(--v)) 1 calc(var(--g)*clamp(120px,19vw,250px)*var(--v));max-width:min(var(--max),calc(var(--g)*clamp(180px,27vw,360px)*var(--v)));top:var(--h)}
 .bilderseite .holz .haufen{margin-top:2.6rem;padding-bottom:4rem}
 
-.recht{padding:1.5rem var(--rand) 6rem}.bogenblatt{max-width:760px;margin:auto;background:url(bilder/papier.webp?v=545c4629),var(--karton);background-blend-mode:multiply;padding:clamp(1.6rem,6vw,4.5rem);box-shadow:0 0 0 .5px rgb(40 36 36/.3),0 2px 3px rgb(30 27 27/.24),10px 18px 40px rgb(30 27 27/.26)}.recht h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:400;margin-bottom:1rem}.recht h2{font-size:1.4rem;margin:1.8rem 0 .3rem}.recht p+p{margin-top:.7rem}.platz{color:var(--rot);font-style:italic}
-
+.recht{padding:1.5rem var(--rand) 6rem}.bogenblatt{max-width:760px;margin:auto;background:url(bilder/papier.webp?v=545c4629),var(--karton);background-blend-mode:multiply;padding:clamp(1.6rem,6vw,4.5rem);box-shadow:0 0 0 .5px rgb(40 36 36/.3),0 2px 3px rgb(30 27 27/.24),10px 18px 40px rgb(30 27 27/.26)}.recht h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:400;margin-bottom:1rem}.recht h2{font-size:1.4rem;margin:1.8rem 0 .3rem}.recht p+p{margin-top:.7rem}
 /* ---------- Handy und schmal */
 @media(max-width:899px){
  body{font-size:1.125rem;background-size:480px}.nurbreit{display:none!important}
@@ -237,3 +236,5 @@ html:not(.js) .zug,.still .zug{height:auto}html:not(.js) .buehne,.still .buehne{
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 @media(min-width:900px){.kopf nav{background:#fff;color:#231916;padding:.15rem 1.4rem;box-shadow:0 1px 2px rgb(30 24 22/.35),0 8px 22px rgb(30 24 22/.22)}}
+/* Impressum und Datenschutz: Hinweis am Ende */
+.recht .stand{margin-top:3rem;font-size:.875rem;line-height:1.5;opacity:.78}.recht a{overflow-wrap:anywhere}

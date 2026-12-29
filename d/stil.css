@@ -1,5 +1,5 @@
-@font-face{font-family:Petrona;src:url(schrift/petrona.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(schrift/hanken-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Petrona;src:url(schrift/petrona.woff2?v=82969785) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(schrift/hanken-grotesk.woff2?v=38c3847f) format("woff2");font-weight:300 800;font-display:swap}
 :root{--weiss:#fff;--rot:#b50505;--logo:#700a00;--braun:#614c45;--gold:#c8a64b;--schwarz:#000;--hof:#24160f;--hof2:#33211a;
 --fg:#2a1d18;--leise:#5a4a44;--linie:#e3dad6;--akzent:var(--rot);--titel:var(--braun);--bg:var(--weiss);
 --rand:clamp(20px,5.5vw,88px);--leiste:0px;--serif:Petrona,Georgia,serif;--grotesk:"Hanken Grotesk",system-ui,sans-serif}
@@ -135,8 +135,7 @@ dl.zeiten div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;
 /* Galerie */
 .galerie{padding:26px 0 50px}.galerie.dunkel{background:var(--hof);color:var(--fg);padding-top:44px}.galerie.dunkel h2 b{color:var(--gold)}.kl{font-size:28px;font-weight:300;color:var(--rot);margin:28px 0 12px}.reihe{display:flex;flex-wrap:wrap;gap:18px 12px;margin-top:14px}.reihe figure{flex:var(--r) 1 calc(var(--r)*105px);max-width:min(100%,var(--max))}.reihe .foto{height:auto;aspect-ratio:var(--r)}.reihe figcaption{font-size:14.5px;line-height:1.3;color:var(--leise);margin-top:6px}
 @media(max-width:699px){.reihe figure:nth-child(3n+1){flex-basis:100%}}@media(min-width:700px){.reihe{gap:26px 18px}.reihe figure{flex-basis:calc(var(--r)*240px)}}
-.recht{padding:26px 0 70px}.recht h2{font-size:27px;font-weight:700;margin-top:30px}.recht p{margin-top:10px;max-width:62ch}.platz{padding-left:14px;border-left:2px solid var(--gold);color:var(--leise)}
-
+.recht{padding:26px 0 70px}.recht h2{font-size:27px;font-weight:700;margin-top:30px}.recht p{margin-top:10px;max-width:62ch}
 /* Grossansicht */
 .licht{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#170d09;color:#fff;--akzent:var(--gold)}.licht::backdrop{background:#170d09}.spur{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.spur div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 0 96px;height:100%;min-width:0}.spur img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;object-fit:contain}
 .untertitel{position:absolute;left:20px;right:120px;bottom:28px;font-size:16px;line-height:1.3}.licht button{position:absolute;border:0;background:none;min-width:48px;min-height:48px;color:#fff}.zu{top:8px;right:12px;font-weight:650}.vor,.nach{bottom:16px;font-size:34px!important;line-height:1}.vor{right:62px}.nach{right:10px}
@@ -150,3 +149,5 @@ dl.zeiten div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;
 }
 .fuss .name i{font-style:normal;white-space:nowrap}
 @media(min-width:900px){.orte .rahmen{width:min(210px,100%);max-width:none;margin:10px auto 20px}}
+/* Impressum und Datenschutz: Hinweis am Ende */
+.recht .stand{margin-top:3rem;font-size:.875rem;line-height:1.5;opacity:.78}.recht a{overflow-wrap:anywhere}

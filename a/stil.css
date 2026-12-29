@@ -1,6 +1,6 @@
-@font-face{font-family:Newsreader;src:url(schrift/newsreader.woff2) format("woff2");font-weight:300 500;font-display:swap}
-@font-face{font-family:Newsreader;src:url(schrift/newsreader-kursiv.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
-@font-face{font-family:"Albert Sans";src:url(schrift/albert-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(schrift/newsreader.woff2?v=d81cff37) format("woff2");font-weight:300 500;font-display:swap}
+@font-face{font-family:Newsreader;src:url(schrift/newsreader-kursiv.woff2?v=a462140d) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(schrift/albert-sans.woff2?v=544a0ca8) format("woff2");font-weight:400 600;font-display:swap}
 
 /* Farben der bisherigen Website. Weiß führt, Rot nur für Knöpfe, Preise und Fuß, Gold nur als feine Linie und auf Dunkel. */
 :root{color-scheme:light;--rot:#b50505;--rot-tief:#8f0303;--logorot:#700a00;--braun:#614c45;--gold:#c8a64b;--hof:#241813;
@@ -240,7 +240,6 @@ blockquote cite{display:block;margin-top:8px;font-size:.9375rem;color:var(--leis
 
 /* Recht */
 .recht{padding-block:clamp(44px,6vw,92px) var(--luft)}.recht .breit>*{max-width:42rem}.recht h2{margin-top:40px;font-size:1.625rem}.recht p{margin-top:12px}.recht h1{overflow-wrap:anywhere;font-size:clamp(2.75rem,2.2rem + 2.6vw,4.75rem)}
-.platz{padding:14px 16px;border:1px solid var(--gold)}
 
 /* Handy: straffer Weg, nichts doppelt */
 @media(max-width:599px){
@@ -256,10 +255,12 @@ blockquote cite{display:block;margin-top:8px;font-size:.9375rem;color:var(--leis
  .reservierung .breit{gap:18px}.start .einleitung:not(.ort-plz){display:none}.start .orte .rahmen{display:none}.start .orte{gap:12px;margin-top:14px}.start .orte button{padding:14px 16px 16px;border:1px solid var(--feld);border-radius:2px}.start .orte strong{text-decoration:none}.schritte{margin-bottom:20px}
  .kontakt .zwei{grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.kontakt .zeiten div{display:block;font-size:.9375rem;line-height:1.45;padding-block:4px}.kontakt .zeiten dt{color:var(--leise)}.kontakt .zeiten dd{text-align:left}.kontakt .zwei .tel{display:none}.ko-text{position:relative}.ort-plz{position:absolute;right:0;top:0;margin-top:14px}.kontakt .zwei h3{font-size:1.5rem;padding-bottom:8px}
  .ko-text .knoepfe{margin-top:22px;flex-wrap:nowrap;gap:16px}.ko-text .knopf{white-space:nowrap;padding-inline:18px}.ko-text .verweis{font-size:.9375rem}
- .fuss .breit{padding-block:30px 76px;gap:14px 24px}.f-ort,.start .f-tel{display:none}.f-tel{grid-column:1/-1}.fussname br{display:none}.fussname{font-size:1.75rem}.fuss .breit{font-size:.875rem}
+ .fuss .breit{padding-block:30px 76px;gap:14px 24px}.start .f-ort{display:none}.f-tel{grid-column:1/-1}.fussname br{display:none}.fussname{font-size:1.75rem}.fuss .breit{font-size:.875rem}
 }
 
 /* Bewegung: einmal, kurz, sanft */
 .js [data-lauf]{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .6s var(--sanft)}.js [data-lauf].da{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js [data-lauf],.js .foto-ebenen .l,.js .foto-ebenen .ganz{opacity:1;transform:none}}
 @media print{.js [data-lauf]{opacity:1;transform:none}.leiste,.kopf,.kartenleiste{display:none}}
+/* Impressum und Datenschutz: Hinweis am Ende */
+.recht .stand{margin-top:3rem;font-size:.875rem;line-height:1.5;opacity:.78}.recht a{overflow-wrap:anywhere}

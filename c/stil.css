@@ -1,6 +1,6 @@
 /* Entwurf C, Rundgang. Farben der bisherigen Website: fast schwarzes Braun, Gold, Rot, Weiss. Imbue (hoch, fein) und Hanken Grotesk, beide lokal. */
-@font-face{font-family:Imbue;src:url(schrift/imbue.woff2) format("woff2");font-weight:200 400;font-display:swap}
-@font-face{font-family:Hanken;src:url(schrift/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Imbue;src:url(schrift/imbue.woff2?v=13342f52) format("woff2");font-weight:200 400;font-display:swap}
+@font-face{font-family:Hanken;src:url(schrift/hanken-grotesk.woff2?v=38c3847f) format("woff2");font-weight:100 900;font-display:swap}
 :root{--nacht:#1a110e;--tief:#100a08;--braun:#2f231f;--rot:#b50505;--gold:#c8a64b;--elfen:#f8f4f2;--leise:#cbc0bb;--linie:rgba(200,166,75,.34);--rand:max(22px,calc((100vw - 1240px)/2));color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--nacht);scroll-padding-top:90px;-webkit-text-size-adjust:100%}
@@ -175,8 +175,7 @@ fieldset p+p{margin-top:12px}.res label{display:block;font-weight:500;margin-top
 .resfuss{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 20px;padding-top:12px}.resfuss>*{padding:12px 0}.zurueck{font-weight:600}
 .resseite .fuss{padding-bottom:40px}
 
-.recht{padding:120px var(--rand) 70px;max-width:none}.recht>*{max-width:62ch}.recht h1{font-size:clamp(60px,9vw,120px);margin-bottom:22px}.recht h2{font-size:36px;margin:32px 0 8px}.platz{color:var(--gold)}
-
+.recht{padding:120px var(--rand) 70px;max-width:none}.recht>*{max-width:62ch}.recht h1{font-size:clamp(60px,9vw,120px);margin-bottom:22px}.recht h2{font-size:36px;margin:32px 0 8px}
 /* leise Tiefe beim Scrollen, nur dort, wo der Browser es selbst kann */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .breitbild img,.tr-bild img,.wahl .raeume img{animation:tief linear both;animation-timeline:view()}
@@ -221,3 +220,6 @@ fieldset p+p{margin-top:12px}.res label{display:block;font-weight:500;margin-top
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.barraum{--q:1!important}.gang,.durchgang{height:auto}}
 html:not(.js) .gang,html:not(.js) .durchgang{height:auto}
 @media(prefers-reduced-motion:reduce){.start .gang .buehne{height:170svh;position:relative}.start .gang .ankommen{bottom:calc(70svh + 30px)}.start .dunkel{height:100svh}.start .tresen{opacity:1;inset:100svh 0 0}.start .amtresen{opacity:1;visibility:visible;top:auto;bottom:50px}.durchgang .buehne{position:relative}.wand,.hinten{display:none}}
+/* Impressum und Datenschutz: Hinweis am Ende */
+.recht .stand{margin-top:3rem;font-size:.875rem;line-height:1.5;opacity:.78}.recht a{overflow-wrap:anywhere}
+.recht p+p{margin-top:12px}
