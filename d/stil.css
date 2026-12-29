@@ -151,3 +151,6 @@ dl.zeiten div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;
 @media(min-width:900px){.orte .rahmen{width:min(210px,100%);max-width:none;margin:10px auto 20px}}
 /* Impressum und Datenschutz: Hinweis am Ende */
 .recht .stand{margin-top:3rem;font-size:.875rem;line-height:1.5;opacity:.78}.recht a{overflow-wrap:anywhere}
+
+/* fremde Fotos im Einstieg, bis die Kundin eigene liefert */
+.g .bsp{display:inline-block;margin-left:12px;padding:2px 9px;border:1px solid rgba(97,76,69,.45);border-radius:99px;font-size:13px;font-weight:550;line-height:1.35;color:var(--braun,#614c45);vertical-align:3px;white-space:nowrap}
