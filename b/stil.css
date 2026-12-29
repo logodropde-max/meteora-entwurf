@@ -235,3 +235,5 @@ body:has(.hand[open]) .griff{display:none}
 /* Ruhige Fassung und ohne Skript: beide Tische liegen untereinander */
 html:not(.js) .zug,.still .zug{height:auto}html:not(.js) .buehne,.still .buehne{position:relative;height:200svh;min-height:1120px}html:not(.js) .oben,.still .oben{inset:0 0 50%;height:50%;overflow:clip;background:url(bilder/tuch-hoch.webp?v=c16dcb9b) 50%/cover}html:not(.js) .unten,.still .unten{inset:50% 0 0;height:50%;overflow:clip}html:not(.js) .tuchbild,.still .tuchbild{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media(min-width:900px){.kopf nav{background:#fff;color:#231916;padding:.15rem 1.4rem;box-shadow:0 1px 2px rgb(30 24 22/.35),0 8px 22px rgb(30 24 22/.22)}}
