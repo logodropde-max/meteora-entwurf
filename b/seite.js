@@ -21,20 +21,50 @@ function zustand(){for(const s of $$('[data-status]')){const[o,t]=lage(s.dataset
 zustand();setInterval(zustand,3e4);
 
 /* ---------- Menue: eine kleine Karte, die auf den Tisch gelegt wird */
-const mk=$('.inhaltknopf'),nav=$('#menue');
+const hand=$('.hand'),mk=$('.inhaltknopf'),nav=$('#menue');
 const menue=auf=>{nav.classList.toggle('auf',auf);mk.setAttribute('aria-expanded',auf);mk.textContent=auf?'Schließen':'Menü'};
 mk.onclick=()=>menue(!nav.classList.contains('auf'));
 document.addEventListener('click',e=>{if(nav.classList.contains('auf')&&!e.target.closest('.inhaltknopf')&&(!e.target.closest('#menue')||e.target.closest('a')))menue(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('auf')){menue(false);mk.focus()}});
 
-/* ---------- Hinlegen. Fotos auf der Tafel kommen nacheinander, sobald ihr Punkt im Scrollweg erreicht ist, alle anderen beim Hineinscrollen */
-const tafel=$('.tafel'),wurf=$$('.wurf'),lose=$$('.abzug:not(.wurf)'),legen=$$('.abzug:not(.wurf):not(.liegt),[data-leg]');
+/* ---------- Hinlegen: jedes Foto wird abgelegt, sobald es ins Bild kommt */
+const lose=$$('.abzug').filter(a=>!a.closest('.buehne,.einstieg')),legen=$$('.abzug:not(.liegt),[data-leg]');
 if(ruhig)$$('.abzug,[data-leg]').forEach(a=>a.classList.add('liegt'));
-else{
- const io=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){i.target.classList.add('liegt');io.unobserve(i.target)}}),{rootMargin:'0px 0px -7% 0px'});legen.forEach(a=>io.observe(a));
- tafel?.addEventListener('focusin',()=>wurf.forEach(a=>a.classList.add('liegt')));
+else{const io=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){const t=i.target;t.classList.add('liegt');setTimeout(()=>t.classList.add('da'),1600);io.unobserve(t)}}),{rootMargin:'0px 0px -7% 0px'});legen.forEach(a=>io.observe(a))}
+
+/* ---------- Zum Anfassen: Fotos verschieben und drehen. Am Handy: seitlich ziehen oder kurz halten, senkrecht wischen scrollt weiter */
+let zieh=null,oben=10,sperre=0;
+const lageVon=a=>a._l??={x:0,y:0,r:0},stell=a=>{const l=a._l;a.style.setProperty('--zx',l.x.toFixed(1)+'px');a.style.setProperty('--zy',l.y.toFixed(1)+'px');a.style.setProperty('--zr',l.r.toFixed(2)+'deg')};
+function begrenzt(a,z){const l=a._l;l.x=klemm(l.x,z.x0,z.x1);l.y=klemm(l.y,z.y0,z.y1);l.r=klemm(l.r,-24,24)}
+function nimm(){const z=zieh,a=z.a,l=lageVon(a),r=a.getBoundingClientRect(),g=(a.closest('.buehne,section')||K).getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2;
+ cancelAnimationFrame(a._f);z.hat=true;Object.assign(z,{gx:z.x-mx,gy:z.y-my,x0:l.x+g.left-mx+20,x1:l.x+g.right-mx-20,y0:l.y+g.top-my+40,y1:l.y+g.bottom-my-40,R:(a.offsetWidth**2+a.offsetHeight**2)/4,vx:0,vy:0,vr:0});
+ a.classList.add('hoch','liegt','da');if(!a.closest('.stapel,.buehne')||oben>10)oben=Math.min(oben+1,55);else oben++;a.style.setProperty('z-index',oben,'important');try{a.setPointerCapture(z.id)}catch{}}
+document.addEventListener('pointerdown',e=>{const a=e.target.closest?.('.abzug');if(!a||!e.isPrimary||e.button||hand.open)return;zieh={a,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:e.timeStamp,touch:e.pointerType==='touch'};if(zieh.touch)zieh.uhr=setTimeout(()=>{if(zieh&&!zieh.hat){nimm();zieh.gehalten=true}},230)});
+document.addEventListener('pointermove',e=>{const z=zieh;if(!z||e.pointerId!==z.id)return;
+ if(!z.hat){const dx=Math.abs(e.clientX-z.sx),dy=Math.abs(e.clientY-z.sy);if(z.touch?dx>7&&dx>dy:dx+dy>5){clearTimeout(z.uhr);nimm()}else{if(z.touch&&dy>9)clearTimeout(z.uhr);return}}
+ const dx=e.clientX-z.x,dy=e.clientY-z.y,dt=Math.max(4,e.timeStamp-z.t),l=z.a._l,dr=klemm((z.gx*dy-z.gy*dx)/z.R*34,-5,5);z.x=e.clientX;z.y=e.clientY;z.t=e.timeStamp;z.weit=(z.weit||0)+Math.abs(dx)+Math.abs(dy);
+ l.x+=dx;l.y+=dy;l.r+=dr;z.vx=z.vx*.6+dx/dt*.4;z.vy=z.vy*.6+dy/dt*.4;z.vr=z.vr*.6+dr/dt*.4;begrenzt(z.a,z);stell(z.a)});
+function loslassen(e){const z=zieh;if(!z||e.pointerId!==z.id)return;zieh=null;clearTimeout(z.uhr);if(!z.hat)return;if(z.weit>4||z.gehalten)sperre=e.timeStamp+350;z.a.classList.remove('hoch');
+ if(ruhig||e.timeStamp-z.t>90)return;let t0=performance.now();const l=z.a._l,lauf=t=>{const dt=Math.min(32,t-t0);t0=t;l.x+=z.vx*dt;l.y+=z.vy*dt;l.r+=z.vr*dt;const f=Math.exp(-dt/170);z.vx*=f;z.vy*=f;z.vr*=f;begrenzt(z.a,z);stell(z.a);if(Math.abs(z.vx)+Math.abs(z.vy)>.015)z.a._f=requestAnimationFrame(lauf)};z.a._f=requestAnimationFrame(lauf)}
+addEventListener('pointerup',loslassen);addEventListener('pointercancel',loslassen);
+$$('.abzug').forEach(a=>{a.addEventListener('touchmove',e=>{if(zieh?.hat&&e.cancelable)e.preventDefault()},{passive:false});a.addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse')e.preventDefault()});a.addEventListener('dragstart',e=>e.preventDefault())});
+
+/* ---------- Der Tuchzug: 36 gerenderte Bilder einer Stoffsimulation, gefuehrt vom Scrollweg */
+const tzug=$('.zug');
+if(tzug&&!ruhig){
+ const c=$('.tuchbild'),x=c.getContext('2d'),ob=$('.buehne>.oben'),un=$('.buehne>.unten'),N=36;let satz='',bilder=[],p=0,soll=0,lauf=0,zuletzt=-1,nah=false;
+ const lade=()=>{const s=innerWidth<900&&innerWidth<innerHeight?'hoch':'quer';if(s===satz)return;satz=s;zuletzt=-1;const b=bilder=[];for(let i=0;i<N;i++){const m=new Image;m.decoding='async';m.onload=()=>{if(b===bilder){m.da=true;zuletzt=-1;los()}};m.src=`bilder/zug-${s}-${String(i).padStart(2,'0')}.webp`;b.push(m)}};
+ const gross=()=>{const d=Math.min(devicePixelRatio||1,1.6);c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);zuletzt=-1};
+ function malt(){lauf=0;p+=(soll-p)*.24;if(Math.abs(soll-p)<.0008)p=soll;let i=Math.round(p*(N-1));while(i>0&&!bilder[i]?.da)i--;
+  if(i!==zuletzt&&bilder[i]?.da){zuletzt=i;const m=bilder[i],W=c.width,H=c.height,k=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;x.clearRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(m,(W-w)/2,(H-h)/2,w,h);c.classList.add('malt')}
+  const q=1-Math.cos(p*Math.PI/2);ob.style.transform=p?`translate3d(${(-q*165).toFixed(2)}vw,${(-q*6).toFixed(2)}vh,0) rotate(${(-q*7).toFixed(2)}deg)`:'';ob.style.visibility=p>.93?'hidden':'';c.style.visibility=p>.995?'hidden':'';ob.inert=p>.5;un.inert=p<.4;
+  if(p!==soll)los()}
+ const los=()=>{if(!lauf)lauf=requestAnimationFrame(malt)};
+ const messen=()=>{const r=tzug.getBoundingClientRect(),v=innerHeight;if(!nah&&r.top<v*2.6){nah=true;lade();gross()}if(!nah)return;soll=klemm((-r.top+v*.015)/(r.height-v-v*.03));if(soll!==p)los()};
+ addEventListener('scroll',messen,{passive:true});addEventListener('resize',()=>{if(nah&&Math.abs(c.clientWidth*Math.min(devicePixelRatio||1,1.6)-c.width)>2){lade();gross()}messen();los()});un.inert=true;messen();
+ if(location.hash==='#hinterhof')requestAnimationFrame(()=>scrollTo({top:tzug.offsetTop+tzug.offsetHeight-innerHeight,behavior:'instant'}));
 }
-const griff=$('.griff'),holz=$('.start .holz'),lt=$('[data-l=tel]'),lk=$('[data-l=karte]'),lr=$('[data-l=res]'),form=$('[data-res]'),kopfteil=$('.einstieg,.hofkopf');
+const griff=$('.griff'),holz=$('.start .zug'),lt=$('[data-l=tel]'),lk=$('[data-l=karte]'),lr=$('[data-l=res]'),form=$('[data-res]'),kopfteil=$('.einstieg,.hofkopf');
 let dran=false,ganz=1;const mass=()=>{ganz=document.documentElement.scrollHeight-innerHeight||1};
 function bar(d){lt.href='tel:'+(d?'04121464541':'04121750205');lt.textContent=d?'Bar anrufen':'Anrufen';lk.href=d?'hinterhof.html#karte':'speisekarte.html';lk.textContent=d?'Cocktailkarte':'Speisekarte';lr.href='reservieren.html'+(d?'#hinterhof':'')}
 function malen(){
@@ -42,26 +72,24 @@ function malen(){
  if(!ruhig){
   K.style.setProperty('--s',klemm(scrollY/ganz).toFixed(4));
   for(const e of lose){const r=e.getBoundingClientRect();if(r.top<vh+100&&r.bottom>-100){const p=klemm((vh-r.top)/(vh+r.height))-.5;e.style.setProperty('--ty',(p*-34).toFixed(1)+'px');e.style.setProperty('--dreh',(p*1.7).toFixed(2)+'deg')}}
-  if(tafel){const r=tafel.getBoundingClientRect(),sicht=wurf.filter(a=>a.offsetWidth),q=(vh-r.top)/r.height;sicht.forEach((a,i)=>a.classList.toggle('liegt',q>.2+i*(.62/sicht.length)))}
-  if(holz){const r=holz.getBoundingClientRect();if(r.top<vh&&r.bottom>0)holz.style.setProperty('--h',klemm((vh-r.top)/(vh+r.height)).toFixed(4))}
- }
+  }
  const f=form&&form.getBoundingClientRect();
  griff.classList.toggle('weg',!!(kopfteil&&kopfteil.getBoundingClientRect().bottom>vh*.55)||!!(f&&f.top<vh*.72&&f.bottom>vh*.3));
- if(holz){const d=holz.getBoundingClientRect().top<vh*.2;if(d!==K.classList.contains('amholz')){K.classList.toggle('amholz',d);bar(d)}}
+ if(holz){const d=holz.getBoundingClientRect().top<-vh*.2;if(d!==K.classList.contains('amholz')){K.classList.toggle('amholz',d);bar(d)}}
 }
 const anstoss=()=>{if(!dran){dran=true;requestAnimationFrame(malen)}};
 addEventListener('scroll',anstoss,{passive:true});addEventListener('resize',()=>{mass();anstoss()});addEventListener('load',()=>{mass();anstoss()});new ResizeObserver(()=>{mass();anstoss()}).observe(K);mass();malen();
 
 /* ---------- Ein Bild in die Hand nehmen: es hebt vom Tisch ab, wird weitergereicht und wieder hingelegt */
-const hand=$('.hand'),blatt=$('.blatt'),BEZ='cubic-bezier(.2,.72,.22,1)';let stapel=[],stelle=0,kopie=null,herkunft=null;
+const blatt=$('.blatt'),BEZ='cubic-bezier(.2,.72,.22,1)';let stapel=[],stelle=0,kopie=null,herkunft=null;
 const winkel=a=>{const m=new DOMMatrix(getComputedStyle(a).transform);return Math.atan2(m.b,m.a)*180/Math.PI};
 function auflegen(a){
  const d=document.createElement('div'),i=new Image,v=a.dataset.b/a.dataset.h,rand=innerWidth>899?32:16,B=blatt.clientWidth,H=blatt.clientHeight;
  const b=Math.min(+a.dataset.b,B-28-rand,(H-44-rand)*v);d.style.width=b+rand+'px';d.style.height=b/v+rand+'px';d.style.margin=`${-(b/v+rand)/2}px 0 0 ${-(b+rand)/2}px`;d.dataset.w=b+rand;
  i.src=`bilder/${a.dataset.foto}.webp`;i.alt=a.dataset.text;i.draggable=false;i.style.background=`url("${$('img',a).currentSrc}") 0 0/100% 100%`;d.append(i);blatt.append(d);
- $('.bildtext').textContent=a.dataset.text;hand.classList.toggle('dunkel',!!a.closest('.holz,.hof')||(K.classList.contains('beihof')));return d}
+ $('.bildtext').textContent=a.dataset.text;hand.classList.toggle('dunkel',!!a.closest('.holz,.hof,.unten')||(K.classList.contains('beihof')));return d}
 function vonTisch(a,d){const r=a.getBoundingClientRect(),t=blatt.getBoundingClientRect(),w=a.offsetWidth;return`translate(${r.left+r.width/2-t.left-t.width/2}px,${r.top+r.height/2-t.top-t.height/2}px) rotate(${winkel(a)}deg) scale(${w/d.dataset.w})`}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-foto]');if(!a||hand.open)return;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-foto]');if(!a||hand.open||e.timeStamp<sperre)return;
  const gesehen=new Set;stapel=$$('[data-foto]').filter(x=>x===a||x.offsetWidth&&x.dataset.foto!==a.dataset.foto&&!gesehen.has(x.dataset.foto)&&gesehen.add(x.dataset.foto));
  stelle=stapel.indexOf(a);hand.showModal();document.documentElement.style.overflow='hidden';kopie=auflegen(a);$('.vor').hidden=$('.nach').hidden=stapel.length<2;nehmen(a);
  if(!ruhig)kopie.animate([{transform:vonTisch(a,kopie)},{transform:'none'}],{duration:520,easing:BEZ});$('.zu').focus()});
@@ -120,6 +148,7 @@ $$('[data-res]').forEach(f=>{
  $$('[name=ort]',f).forEach(r=>r.onchange=()=>ort(r.value));$('.minus',f).onclick=()=>{st.p--;personen()};$('.plus',f).onclick=()=>{st.p++;personen()};
  tagw.onchange=()=>{st.tag=tagw.value;$('.spaeter',f).hidden=st.tag!=='anders';if(st.tag==='anders'){datum.value='';datum.focus()}zeiten()};datum.onchange=()=>{if(datum.value&&datum.value>=datum.min){st.tag=datum.value;zeiten()}};zeitw.onchange=()=>{st.zeit=+zeitw.value;zeitw.removeAttribute('aria-invalid')};
  const w=k=>$('.'+k,f).value.trim();
+ const pk=$('.platzkarte',f),karte=()=>{const n=w('name');$('b',pk).textContent=n||'Ihr Name';pk.classList.toggle('voll',!!n);$('small',pk).textContent='Tischanfrage '+(st.ort==='meteora'?'Meteora':'Hinterhof');$('span',pk).textContent=[st.tag&&st.tag!=='anders'?tagtext(st.tag).replace('.,',''):'',st.zeit!==null?hhmm(st.zeit)+' Uhr':'',st.p>8?'ab 9 Personen':st.p+(st.p===1?' Person':' Personen')].filter(Boolean).join(', ')};f.addEventListener('input',karte);f.addEventListener('change',karte);f.addEventListener('click',()=>setTimeout(karte));setTimeout(karte);
  const text=()=>[`Guten Tag,`,``,`ich möchte einen Tisch anfragen:`,``,`Ort: ${ORTE[st.ort].name}`,`Tag: ${tagtext(st.tag,true)}`,`Uhrzeit: ${zeittext()}`,`Personen: ${st.p}`,`Name: ${w('name')}`,`Telefon: ${$('input.tel',f).value.trim()}`,...(w('wunsch')?[`Wunsch: ${w('wunsch')}`]:[]),``,`Bitte bestätigen Sie mir den Tisch kurz. Vielen Dank!`].join('\r\n');
  f.addEventListener('submit',e=>{e.preventDefault();if(st.p>8)return;const n=$('.name',f),t=$('input.tel',f),x=$('.fehler',f);
   const falsch=st.tag==='anders'?[datum,'Bitte wählen Sie einen Tag.']:st.zeit===null||!slots(st.tag).includes(st.zeit)?[zeitw,'Bitte wählen Sie eine Uhrzeit.']:!n.value.trim()?[n,'Bitte tragen Sie Ihren Namen ein.']:t.value.replace(/\D/g,'').length<6?[t,'Bitte tragen Sie eine Telefonnummer für die Bestätigung ein.']:null;
