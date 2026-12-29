@@ -26,31 +26,17 @@ function menue(auf){nav.classList.toggle('auf',auf);mk.setAttribute('aria-expand
 mk.addEventListener('click',()=>menue(!nav.classList.contains('auf')));
 nav.addEventListener('click',()=>menue(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('auf')){menue(false);mk.focus()}});
 
-/* ---------- Bewegung beim Scrollen: jedes Element bekommt --p von 0 (kommt unten rein) bis 1 (oben raus).
-   Vorhang und Bildtiefe nach den 21st-Bausteinen scroll-reveal-image und parallax. */
-const lauf=$$('[data-lauf]'),abend=$('.abend');
-const L=[[627,67,190],[1047,213,150],[1113,249,130],[1165,277,120],[1207,295,120]]; /* Lampen im Foto 1280x960, die zweite haengt aus */
-function szene(){
- const r=abend.getBoundingClientRect(),vh=innerHeight;if(r.top>vh||r.bottom<0)return;
- const p=klemm(-r.top/(r.height-vh)),vor=klemm(1-r.top/vh);
- const tisch=$('.tisch',abend),bu=$('.buehne',abend),b=bu.getBoundingClientRect(),t=tisch.getBoundingClientRect();
- /* Lichtkegel zieht sich auf dem Teller zusammen (im Foto 750x710 etwa bei 370/520) */
- const kx=t.left-b.left+t.width*.49,ky=t.top-b.top+t.height*.73,eng=abb(p,.02,.42),rad=(1-eng)**1.4*105+4;
- const nacht=abb(p,0,.36);bu.style.backgroundColor=`color-mix(in srgb,#1a110e ${nacht*100}%,#614c45)`;
- tisch.firstElementChild.style.transform=`translateY(${(1-vor)*14}%)`;
- tisch.style.webkitMaskComposite='source-in';tisch.style.maskComposite='intersect';tisch.style.webkitMaskImage=tisch.style.maskImage=`linear-gradient(90deg,transparent,#000 ${innerWidth>899?18:0}%,#000 ${innerWidth>899?82:100}%,transparent),linear-gradient(transparent,#000 ${28*(1-eng)}%),radial-gradient(ellipse ${rad}% ${rad*.86}% at 49% 73%,#000 ${35+20*(1-eng)}%,transparent)`;
- const weg=abb(p,.36,.6),an=$('.an',abend),q=an.getBoundingClientRect(),f=q.width/1280;
- tisch.style.opacity=1-abb(p,.4,.5);$('.bar',abend).style.opacity=abb(p,.34,.5);
- const zx=q.left-b.left+L[0][0]*f,zy=q.top-b.top+L[0][1]*f,g=weg*weg*(3-2*weg),fu=$('.funke',abend);
- fu.style.transform=`translate(${kx+(zx-kx)*g}px,${ky+(zy-ky)*g}px) scale(${.7+g*.8})`;fu.style.opacity=abb(p,.24,.4)*(1-abb(p,.62,.72));
- const m=L.map(([x,y,w],i)=>{const a=abb(p,.56+i*.05,.65+i*.05),t=w*f*(.35+a*1.5);return a?`radial-gradient(circle at ${x*f}px ${y*f}px,#000 ${t*.35}px,transparent ${t}px)`:'linear-gradient(transparent,transparent)'}).join(',');
- an.style.webkitMaskImage=an.style.maskImage=m;$('.voll',abend).style.opacity=abb(p,.8,.97);
- $('.eins',abend).style.opacity=1-abb(p,.3,.42);$('.zwei',abend).style.opacity=abb(p,.68,.82);
-}
-const hofteil=$('.start .hinterhof'),lt=$('[data-l=tel]'),lk=$('[data-l=karte]'),lr=$('[data-l=res]');
+/* ---------- Bilder erscheinen einmal kurz. Im Hinterhof gehen die Lampen von allein nacheinander an und bleiben an. */
+if('IntersectionObserver'in window&&!ruhig){
+ const einmal=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add('da');einmal.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('[data-lauf]').forEach(e=>einmal.observe(e));
+ const lampen=$('.lampen');
+ if(lampen){const los=new IntersectionObserver(async l=>{if(!l.some(x=>x.isIntersecting))return;los.disconnect();
+   await Promise.race([Promise.all($$('img',lampen).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);lampen.classList.add('an')},{threshold:.45});los.observe(lampen)}
+}else document.documentElement.classList.remove('js');
+const held=$('.held .knoepfe'),leiste=$('.leiste'),hofteil=$('.start .hinterhof'),lt=$('[data-l=tel]'),lk=$('[data-l=karte]'),lr=$('[data-l=res]');
 function malen(){
- dran=false;const vh=innerHeight;
- if(!ruhig){for(const e of lauf){const r=e.getBoundingClientRect();if(r.top<vh+80&&r.bottom>-80)e.style.setProperty('--p',klemm((vh-r.top)/(vh+r.height)).toFixed(4))}if(abend)szene()}
+ dran=false;const vh=innerHeight;if(held)leiste.classList.toggle('weg',held.getBoundingClientRect().bottom>0);
  if(hofteil){const r=hofteil.getBoundingClientRect(),d=r.top<vh*.5&&r.bottom>vh*.5;if(d!==document.body.classList.contains('beihof')){document.body.classList.toggle('beihof',d);
   lt.href='tel:'+(d?'04121464541':'04121750205');lt.textContent=d?'Bar anrufen':'Anrufen';lk.href=d?'hinterhof.html#karte':'speisekarte.html';lk.textContent=d?'Cocktailkarte':'Speisekarte';lr.href='reservieren.html'+(d?'#hinterhof':'')}}
 }
@@ -77,11 +63,11 @@ if(suche){
  const kats=$$('.kat').map(k=>({k,li:$$('li',k).map(l=>[l,norm(($('.nr',l).textContent)+' '+$('h3',l).cloneNode(true).textContent+' '+($('p',l)?.textContent||''))]),t:norm($('h2',k).textContent)}));
  suche.addEventListener('input',()=>{const w=norm(suche.value.trim()).split(/\s+/).filter(Boolean);let n=0;
   for(const{k,li,t}of kats){let da=0;for(const[l,x]of li){const ok=w.every(q=>x.includes(q)||t.includes(q));l.hidden=!ok;da+=ok}k.hidden=!da;n+=da}
-  $$('.gross').forEach(g=>g.hidden=w.length>0);$('.treffer').textContent=w.length?(n?`${n} ${n===1?'Treffer':'Treffer'} für „${suche.value.trim()}“`:`Nichts gefunden für „${suche.value.trim()}“`):'';
+  $$('.gross').forEach(g=>g.hidden=w.length>0);$('.treffer').textContent=w.length?(n?`${n} ${'Treffer'} für „${suche.value.trim()}“`:`Nichts gefunden für „${suche.value.trim()}“`):'';
   const oben=$('.kartenblatt').getBoundingClientRect().top;if(w.length&&oben<0)scrollBy({top:oben,behavior:'instant'})});
  const ch=$$('.chips a'),ziele=ch.map(a=>document.getElementById(a.hash.slice(1)));
  ch.forEach(a=>a.addEventListener('click',()=>{if(suche.value){suche.value='';suche.dispatchEvent(new Event('input'))}}));
- let letzter;const wo=()=>{let i=-1;ziele.forEach((z,n)=>{if(z&&!z.hidden&&z.getBoundingClientRect().top<260)i=n});if(i!==letzter){ch.forEach((a,n)=>a.classList.toggle('ist',n===i));letzter=i;if(i>=0){const c=$('.chips'),a=ch[i];c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.offsetWidth/2,behavior:ruhig?'instant':'smooth'})}}};
+ let letzter;const wo=()=>{let i=-1;ziele.forEach((z,n)=>{if(z&&!z.hidden&&z.getBoundingClientRect().top<260)i=n});if(i!==letzter){ch.forEach((a,n)=>a.classList.toggle('ist',n===i));letzter=i;if(i>=0){const c=$('.chips'),a=ch[i];c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.offsetWidth/2,top:a.offsetTop-c.clientHeight/2,behavior:ruhig?'instant':'smooth'})}}};
  addEventListener('scroll',wo,{passive:true});wo();
  const stoff=Object.fromEntries($$('.legende dl div').map(d=>[$('dt',d).textContent,$('dd',d).textContent.replace(/ \(.*/,'')]));
  $('#klartext')?.addEventListener('change',e=>{$$('.klar').forEach(k=>k.remove());if(e.target.checked)$$('.kat li').forEach(l=>{const k=[...new Set($$('sup',l).flatMap(s=>s.textContent.split(',')))];if(k.length){const s=document.createElement('span');s.className='klar';s.textContent=k.map(x=>stoff[x]).join(', ');$('div',l).append(s)}})});
