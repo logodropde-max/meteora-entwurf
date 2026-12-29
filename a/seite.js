@@ -27,6 +27,9 @@ mk.onclick=()=>menue(!nav.classList.contains('auf'));
 document.addEventListener('click',e=>{if(nav.classList.contains('auf')&&!e.target.closest('.inhaltknopf')&&(!e.target.closest('#menue')||e.target.closest('a')))menue(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('auf')){menue(false);mk.focus()}});
 
+/* ---------- Kein Bild laesst sich mit Maus oder Finger wegziehen */
+document.addEventListener('dragstart',e=>{if(e.target.closest?.('img,.foto,.riese'))e.preventDefault()});
+
 /* ---------- Fotos und Karten erscheinen einmal sanft */
 if(ruhig)$$('[data-leg]').forEach(a=>a.classList.add('da'));
 else{const io=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){i.target.classList.add('da');io.unobserve(i.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('[data-leg]').forEach(a=>io.observe(a))}
