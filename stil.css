@@ -52,7 +52,7 @@ footer{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;pa
  .weiter ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.weiter li{grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}.weiter li::before{grid-row:auto;margin-bottom:10px}
  .kontakt{display:flex;gap:80px;align-items:start}}
 @media(min-width:900px){.enthalten .breit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px);align-items:center;padding-block:0}.enthalten figure{margin:-36px 0;aspect-ratio:5/5.4}.enthalten .breit>div{padding-block:72px}.weiter{padding-block:132px 72px}}
-@media(min-width:1000px){.entwuerfe{gap:104px 56px;padding-bottom:128px}.vorn{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center}.vorn .handy{width:100%}.vorn>div{padding-top:0}.vorn h2{font-size:clamp(2.25rem,3.2vw,2.875rem)}.klein{gap:48px}.klein h2{font-size:2.25rem}}
+@media(min-width:1240px){.entwuerfe{gap:104px 56px;padding-bottom:128px}.vorn{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center}.vorn .handy{width:100%}.vorn>div{padding-top:0}.vorn h2{font-size:clamp(2.25rem,3.2vw,2.875rem)}.klein{gap:48px}.klein h2{font-size:2.25rem}}
 
 /* Ruhige Bewegung beim Scrollen, ohne Skript. Ältere Browser zeigen alles sofort. */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
