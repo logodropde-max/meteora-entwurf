@@ -73,7 +73,7 @@ $$('.mappe').forEach(m=>{
   const a=reiter[n];leiste.scrollTo({left:a.offsetLeft-leiste.clientWidth/2+a.offsetWidth/2,behavior:sanft&&!ruhig?'smooth':'instant'});return true}
  const hoch=()=>{const o=karton.getBoundingClientRect().top-leiste.offsetHeight;if(!klein&&o<0)scrollBy({top:o,behavior:'instant'})};
  m.addEventListener('click',e=>{const a=e.target.closest('.reiter a,.blaettern a');if(!a)return;e.preventDefault();zeige(a.hash.slice(1),true);hoch();if(!klein)history.replaceState(null,'',a.hash);if(a.closest('.blaettern')){const h=$('.offen h2',m);h.tabIndex=-1;h.style.outline='0';h.focus({preventScroll:true})}});
- const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/tzaziki/g,'zaziki').replace(/ß/g,'ss');let index;
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/tzaziki/g,'zaziki').replace(/ß/g,'ss');let index;
  function suchen(){const w=norm(suche.value.trim()).split(/\s+/).filter(Boolean);m.classList.toggle('sucht',w.length>0);let n=0;
   index??=bogen.map(b=>({b,k:$$('.kat',b).map(k=>({k,t:norm($('h3',k).textContent),li:$$('li',k).map(l=>{const c=l.cloneNode(true);$$('sup,.preise,.klar',c).forEach(x=>x.remove());return[l,norm(c.textContent)]})}))}));
   for(const{b,k}of index){let hier=0;for(const{k:kat,t,li}of k){let da=0;for(const[l,x]of li){const ok=w.every(q=>x.includes(q)||t.includes(q));l.hidden=!ok;da+=ok}kat.classList.toggle('leer',!da);hier+=da}b.classList.toggle('leer',!hier);n+=hier}

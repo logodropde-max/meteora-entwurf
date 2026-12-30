@@ -69,7 +69,7 @@ if(folge){
 const karte=$('[data-karte]');
 if(karte){
  const blatt=$$('.gangblatt',karte),tabs=$$('.gaenge a',karte),suche=$('#suche'),treffer=$('.treffer');
- const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/tzaziki/g,'zaziki').replace(/ß/g,'ss');
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u00ad]/g,'').replace(/tzaziki/g,'zaziki').replace(/ß/g,'ss');
  let ist=blatt[0].id;
  const zeig=()=>{blatt.forEach(b=>{b.hidden=b.id!==ist;$$('[hidden]',b).forEach(x=>x.hidden=false)});tabs.forEach(a=>{const j=a.hash==='#'+ist;a.classList.toggle('ist',j);j?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(j){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:ruhig?'instant':'smooth'})}});treffer.textContent=''};
  const ausHash=()=>{const h=location.hash.slice(1),b=blatt.find(x=>x.id===h);if(b){suche.value='';ist=h}zeig();if(b){b.scrollIntoView({behavior:'instant'});$('h2',b).focus({preventScroll:true})}else if(h)document.getElementById(h)?.scrollIntoView({behavior:'instant'})};
